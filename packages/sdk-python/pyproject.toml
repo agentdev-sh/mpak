@@ -26,11 +26,11 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.0",
+    "pytest>=9.0.3",
     "respx>=0.22",
     "ruff>=0.8",
     "ty>=0.0.1a1",
-    "datamodel-code-generator>=0.26",
+    "datamodel-code-generator>=0.64.0",
 ]
 
 [project.urls]

@@ -81,3 +81,15 @@ pythonpath = ["src"]
 markers = [
     "integration: tests that hit the live mpak registry (deselect with '-m \"not integration\"')",
 ]
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.12.1",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.1.4",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.12.1/424be8d5-5328-4395-b590-a689d31afd4b/c2f72431-26bc-487b-949a-dfbe69942ce1/anyio-4.12.1-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.1.4/99fcad8a-f15f-4be2-b9f5-b847bdbca31a/0383d3a8-e194-4522-90bc-224fa300566b/certifi-2026.1.4-py3-none-any.whl" }

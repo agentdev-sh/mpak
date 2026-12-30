@@ -96,6 +96,15 @@ markers = [
     "e2e: end-to-end tests against real bundles from the registry (requires tests/data/)",
 ]
 
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.1.4",
+]
+
+[tool.uv.sources]
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.1.4/99fcad8a-f15f-4be2-b9f5-b847bdbca31a/0383d3a8-e194-4522-90bc-224fa300566b/certifi-2026.1.4-py3-none-any.whl" }
+
 [dependency-groups]
 dev = [
     # Pinned to match the Dockerfile. The classifier reads GuardDog's rule
